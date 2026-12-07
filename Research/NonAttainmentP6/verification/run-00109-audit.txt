@@ -1,0 +1,8 @@
+========================================
+Lean Theorem Audit
+File: Research/NonAttainmentP6/P6Main.lean
+Theorem: P6M.p6_finite_nonattainment
+========================================
+'P6M.p6_finite_nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6M.p6_finite_nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT: PASSED (no unauthorized axioms)

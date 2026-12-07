@@ -1,0 +1,30 @@
+========================================
+Lean Mathematical Proof Verification
+File: Research/ExactOptimalityP6/P6EMain.lean
+========================================
+'P6X.runG_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6X.glob_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6M.acc_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6M.locAt_of_glob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6M.p6_finite_nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.rho6_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.finite_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.optimalAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.plane_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.isLeastPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.plane_finite_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.lowerPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.rho6_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.Fs_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.locRt2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.NF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.S1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6E.C0' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT: PASSED (no errors or warnings)

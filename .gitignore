@@ -1,0 +1,10 @@
+/.lake/
+/.venv/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.trace
+**/.autonomy/
+*.pdf
+*.zip

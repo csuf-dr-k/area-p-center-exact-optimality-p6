@@ -1,0 +1,6 @@
+'P6X.runG_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6X.glob_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6M.acc_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6M.locAt_of_glob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6M.p6_finite_nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P6M.p6_finite_nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]

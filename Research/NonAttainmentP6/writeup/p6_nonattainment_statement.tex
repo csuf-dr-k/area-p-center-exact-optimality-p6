@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{alltt}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{Q}
+\newcommand{\rhosix}{\rho_6}
+\newcommand{\Rstar}{R_6^{*}}
+\newcommand{\norm}[1]{\lvert #1 \rvert}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{Finite Non-Attainment of the Optimal Six-Disk\\
+Covering Radius of the Unit Square\\[0.6em]
+\large Statement and definitions, prepared for mathematical review}
+\date{27 November 2026}
+\author{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider six closed disks of a common radius whose centers lie in the closed
+unit square $\Q=[0,1]^2$, and let $\Rstar$ be the least radius for which such
+disks cover $\Q$. We state the following theorem: for every finite set
+$V\subseteq\Q$, the least radius for which six such disks cover $V$ is
+\emph{strictly} smaller than $\Rstar$. Thus the area-optimal radius is never
+attained by a finite set of demand points.
+
+The theorem has been formally proved in the Lean~4 proof assistant with the
+Mathlib library. This note records the precise statement, the definitions it
+depends on, and their exact Lean counterparts, so that the statement can be
+reviewed mathematically. The proof is not included.
+\end{abstract}
+
+\section{Setting and definitions}
+
+Throughout, $\norm{\cdot}$ denotes the Euclidean norm on $\R^2$, and
+\[
+  \Q \;=\; [0,1]^2 \;=\; \{(x_1,x_2)\in\R^2 : 0\le x_1\le 1,\ 0\le x_2\le 1\}
+\]
+is the \emph{closed} unit square. For $c\in\R^2$ and $s\ge 0$,
+$B(c,s)=\{x\in\R^2:\norm{x-c}\le s\}$ is the \emph{closed} disk of radius $s$
+centered at $c$.
+
+\begin{definition}[Configurations]
+A \emph{configuration} is a $6$-tuple $F=(F_1,\dots,F_6)\in\Q^6$. The centers
+are labeled by $\{1,\dots,6\}$. They are required to lie in $\Q$, but they
+are \emph{not} required to be distinct.
+\end{definition}
+
+\begin{definition}[Covering]
+Let $V\subseteq\Q$, $F\in\Q^6$ and $s\ge0$. We say that \emph{$F$ covers $V$
+at radius $s$} if
+\[
+  V\subseteq \bigcup_{i=1}^{6} B(F_i,s),
+  \qquad\text{that is,}\qquad
+  \forall x\in V\ \ \exists i\in\{1,\dots,6\}:\ \norm{x-F_i}\le s .
+\]
+\end{definition}
+
+\begin{definition}[Six-center covering radius]\label{def:rho}
+For $V\subseteq\Q$ let
+\[
+  \mathcal{C}(V) \;=\; \bigl\{\, s\ge 0 \;:\; \exists F\in\Q^6 \text{ such that } F \text{ covers } V \text{ at radius } s \,\bigr\}
+\]
+and define
+\[
+  \rhosix(V) \;=\; \inf\, \mathcal{C}(V).
+\]
+The \emph{area optimum} is $\Rstar=\rhosix(\Q)$.
+\end{definition}
+
+\begin{remark}[Elementary properties]\label{rem:elementary}
+The following standard facts explain how Definition~\ref{def:rho} relates to
+other common formulations.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Well-definedness.} $\mathcal{C}(V)$ is nonempty and bounded
+  below by $0$. For instance, every $F\in\Q^6$ covers $\Q$ at radius
+  $\sqrt2$. Hence $\rhosix(V)\in[0,\sqrt2]$ is a genuine infimum.
+  Moreover $\mathcal{C}(\emptyset)=[0,\infty)$, so $\rhosix(\emptyset)=0$.
+\item \emph{Min--max form.} For fixed $F$, the radii at which $F$ covers $V$
+  form the closed ray $[d(V,F),\infty)$, where
+  \[
+    d(V,F)=\sup_{x\in V}\ \min_{1\le i\le 6}\norm{x-F_i}
+    \qquad\bigl(d(\emptyset,F)=0\bigr).
+  \]
+  Consequently $\rhosix(V)=\inf_{F\in\Q^6} d(V,F)$. If $V$ is finite and
+  nonempty, or if $V=\Q$, the map $F\mapsto d(V,F)$ is continuous on the
+  compact set $\Q^6$. The infimum is then a minimum, and the supremum is a
+  maximum when $V$ is finite.
+\item \emph{Monotonicity.} If $V\subseteq W\subseteq\Q$ then
+  $\mathcal{C}(W)\subseteq\mathcal{C}(V)$, so $\rhosix(V)\le\rhosix(W)$. In
+  particular $\rhosix(V)\le\Rstar$ for every $V\subseteq\Q$.
+\end{enumerate}
+Items (b) and (c) are recorded for orientation only. The formal statement
+below uses Definition~\ref{def:rho} directly.
+\end{remark}
+
+\section{The theorem}
+
+\begin{theorem}[Finite non-attainment for six disks]\label{thm:main}
+For every finite set $V\subseteq\Q$,
+\[
+  \rhosix(V) \;<\; \rhosix(\Q) \;=\; \Rstar .
+\]
+Equivalently, there is no finite set $V\subseteq\Q$ with
+$\rhosix(V)=\Rstar$.
+\end{theorem}
+
+\begin{remark}[Content of the theorem]
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item By Remark~\ref{rem:elementary}(c), the inequality
+  $\rhosix(V)\le\Rstar$ holds trivially. The content of
+  Theorem~\ref{thm:main} is its \emph{strictness}.
+\item In facility-location terms, no finite set of demand points certifies
+  the area-optimal radius. For every finite sample $V$ of points of $\Q$,
+  six centers in $\Q$ cover $V$ with a radius strictly smaller than
+  $\Rstar$.
+\item Finiteness is essential: for $V=\Q$ equality holds by definition.
+\item The case $V=\emptyset$ gives $\Rstar>0$, so the statement is never
+  vacuous.
+\item The theorem assumes nothing about optimal configurations. In
+  particular, the optimality of the Melissen--Schuur configuration
+  (Section~\ref{sec:context}) is \emph{not} assumed, and no published
+  optimality claim is used.
+\end{enumerate}
+\end{remark}
+
+\section{Companion results from the formal development}\label{sec:context}
+
+The following facts are established in the same formal development. They are
+listed only to help orient the reader, and are not part of the statement
+under review.
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Upper bound.} $\Rstar\le 0.298727065$. This is witnessed by an
+  explicit configuration with rational coordinates (Lean:
+  \lean{P6R.rho6\_square\_le\_Rt2}).
+\item \emph{Lower bound.} If $F\in\Q^6$ covers $\Q$ at radius $r\ge0$, then
+  $r\ge 0.295$ (Lean: \lean{P6X.lb\_0295}, in the separate file
+  \lean{P6LB0295.lean}).
+\item \emph{Existence of an optimum.} Some $F\in\Q^6$ covers $\Q$ at radius
+  $\Rstar$ (Lean: \lean{P6R.exists\_optimal\_cover}).
+\item \emph{Localization.} Let $c_1,\dots,c_6$ be the points of
+  Table~\ref{tab:centers}. Let $D_4$ be the group of the eight symmetries of
+  $\Q$, generated by $(x_1,x_2)\mapsto(x_2,x_1)$,
+  $(x_1,x_2)\mapsto(1-x_1,x_2)$ and $(x_1,x_2)\mapsto(x_1,1-x_2)$.
+
+  Suppose $F\in\Q^6$ covers $\Q$ at a radius $r$ with
+  $0\le r\le 0.298727065$. Then there exist $\sigma\in D_4$ and a
+  permutation $\pi$ of $\{1,\dots,6\}$ such that
+  \[
+    \bigl\lVert \sigma(F_{\pi(i)})-c_i \bigr\rVert_\infty \;\le\; \tfrac{1}{2000}
+    \qquad (i=1,\dots,6).
+  \]
+  In particular, every optimal configuration agrees with the configuration of
+  Table~\ref{tab:centers} to within $1/2000$ in each coordinate, up to a
+  symmetry of the square and a relabeling.
+
+  This statement is proved in the course of the formal proof: it is the
+  hypothesis \lean{P6R.LocAt} of the reduction step. In the present Lean
+  file, however, it is not stated as a separately named theorem.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$i$ & $c_i$ (exact) & $c_i$ (decimal) \\
+\midrule
+1 & $\bigl(\tfrac{28329}{200000},\ \tfrac{736989}{1000000}\bigr)$ & $(0.141645,\ 0.736989)$ \\[2pt]
+2 & $\bigl(\tfrac{459783}{1000000},\ \tfrac{151797}{200000}\bigr)$ & $(0.459783,\ 0.758985)$ \\[2pt]
+3 & $\bigl(\tfrac{409069}{500000},\ \tfrac{763011}{1000000}\bigr)$ & $(0.818138,\ 0.763011)$ \\[2pt]
+4 & $\bigl(\tfrac{171671}{200000},\ \tfrac{263011}{1000000}\bigr)$ & $(0.858355,\ 0.263011)$ \\[2pt]
+5 & $\bigl(\tfrac{540217}{1000000},\ \tfrac{48203}{200000}\bigr)$ & $(0.540217,\ 0.241015)$ \\[2pt]
+6 & $\bigl(\tfrac{90931}{500000},\ \tfrac{236989}{1000000}\bigr)$ & $(0.181862,\ 0.236989)$ \\
+\bottomrule
+\end{tabular}
+\caption{Six-decimal reference centers, Lean \lean{P6R.msCenter}. They round
+the configuration described by Melissen and Schuur~\cite{MS}, whose covering
+radius is numerically $R_{\mathrm{MS}}\approx 0.29872706223692$.}
+\label{tab:centers}
+\end{table}
+
+\section{Correspondence with the Lean formalization}
+
+\subsection{Verbatim definitions and statement}
+
+The statement and every definition it uses are reproduced below from the
+verified file \lean{Research/NonAttainmentP6/P6Main.lean} (namespace
+\lean{P6R}; file line numbers in brackets). Only the symbols have been
+typeset: $\R$, $\times$, $\le$, $\wedge$, $\exists$, $\forall$, $\in$,
+$\to$, $\subseteq$.
+
+\begin{alltt}\small
+-- [47]
+abbrev RealPoint := \(\R\) \(\times\) \(\R\)
+
+-- [49]
+def sqDist (x y : RealPoint) : \(\R\) :=
+  (x.1 - y.1)^2 + (x.2 - y.2)^2
+
+-- [52]
+def inUnitSquare (x : RealPoint) : Prop :=
+  0 \(\le\) x.1 \(\wedge\) x.1 \(\le\) 1 \(\wedge\) 0 \(\le\) x.2 \(\wedge\) x.2 \(\le\) 1
+
+-- [1110]
+def unitSquare : Set RealPoint := \{x | inUnitSquare x\}
+
+-- [1113]
+def coverRadii (V : Set RealPoint) : Set \(\R\) :=
+  \{s | 0 \(\le\) s \(\wedge\) \(\exists\) G : Fin 6 \(\to\) RealPoint, (\(\forall\) i, inUnitSquare (G i)) \(\wedge\)
+    \(\forall\) x \(\in\) V, \(\exists\) i : Fin 6, sqDist x (G i) \(\le\) s ^ 2\}
+
+-- [1119]
+noncomputable def rho6 (V : Set RealPoint) : \(\R\) := sInf (coverRadii V)
+
+-- [472232]
+theorem P6M.p6_finite_nonattainment :
+    \(\forall\) V : Set P6R.RealPoint, V.Finite \(\to\) V \(\subseteq\) P6R.unitSquare \(\to\)
+      P6R.rho6 V < P6R.rho6 P6R.unitSquare
+\end{alltt}
+
+\subsection{Dictionary}
+
+\begin{center}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\toprule
+Mathematics & Lean \\
+\midrule
+point of $\R^2$, coordinates $x=(x_1,x_2)$ & \lean{x : RealPoint}, coordinates \lean{x.1}, \lean{x.2} \\
+$\norm{x-y}^2$ & \lean{sqDist x y} \\
+$x\in\Q$ & \lean{inUnitSquare x} \\
+$\Q$ as a set & \lean{unitSquare} \\
+configuration $F\in\Q^6$ & \lean{G : Fin 6 $\to$ RealPoint} with \lean{$\forall$ i, inUnitSquare (G i)} \\
+$\norm{x-F_i}\le s$ \ (for $s\ge0$) & \lean{sqDist x (G i) $\le$ s \textasciicircum{} 2} \\
+$\mathcal{C}(V)$ & \lean{coverRadii V} \\
+$\rhosix(V)=\inf\mathcal{C}(V)$ & \lean{rho6 V = sInf (coverRadii V)} \\
+$V$ finite & \lean{V.Finite} (Mathlib's \lean{Set.Finite}) \\
+$V\subseteq\Q$ & \lean{V $\subseteq$ unitSquare} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Conventions worth checking}
+
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Squared distances.} Distances are compared through their
+  squares. Since $s\ge 0$ is built into $\mathcal{C}(V)$, the condition
+  $\norm{x-c}^2\le s^2$ is equivalent to $\norm{x-c}\le s$, so the disks
+  are closed.
+\item \emph{Infimum on $\R$.} In Mathlib, \lean{sInf} on $\R$ returns the
+  junk value $0$ for a set that is empty or unbounded below. Neither case
+  occurs here, since $\mathcal{C}(V)$ is nonempty and bounded below
+  (Remark~\ref{rem:elementary}(a)). So \lean{rho6 V} is the true infimum.
+\item \emph{Labeled centers.} A configuration is a function
+  \lean{Fin 6 $\to$ RealPoint}. Injectivity is not required, so coincident
+  centers are allowed, as in Definition~\ref{def:rho}.
+\item \emph{Strictness.} The conclusion uses the strict order $<$ on $\R$.
+\item \emph{No hidden hypotheses.} The theorem has no hypotheses beyond
+  finiteness of $V$ and $V\subseteq\Q$. It imports nothing beyond Mathlib.
+\end{enumerate}
+
+\subsection{Verification record}
+
+\begin{itemize}
+\item File \lean{Research/NonAttainmentP6/P6Main.lean}, with SHA-256\\
+  \lean{bcab0641373eec989381ca4237682dc8023cb0a05d27d6723964f04629ebd012}.
+\item Lean 4.37.0-rc1, Mathlib v4.37.0-rc1, Lake 5.0.0.
+\item Axioms reported by \lean{\#print axioms P6M.p6\_finite\_nonattainment}:
+  \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}. No
+  \lean{sorry}, \lean{admit}, user-declared axiom or \lean{native\_decide}
+  is used.
+\item Large finite computations are certificates checked by the Lean kernel
+  (\lean{decide +kernel}), taking about one hour of kernel time. The programs
+  that generated the certificates are not part of the trusted base.
+\item Status: formally verified and axiom-audited. A mathematical review of
+  the statement is pending. The proof will be described in a separate
+  document.
+\end{itemize}
+
+\section{Review checklist}
+
+\begin{enumerate}[label=$\square$]
+\item The square $\Q=[0,1]^2$ is closed.
+\item The disks are closed (coverage means distance $\le s$).
+\item Exactly six centers, labeled, possibly coincident, each constrained to
+  lie in $\Q$.
+\item The distance is Euclidean.
+\item $\rhosix(V)$ is the infimum of admissible radii, and
+  $\rhosix(\emptyset)=0$.
+\item The theorem concerns every finite $V\subseteq\Q$ and asserts the strict
+  inequality $\rhosix(V)<\rhosix(\Q)$.
+\item No assumption is made about the optimal configuration of $\Q$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{MS}
+J.~B.~M. Melissen and P.~C. Schuur,
+\emph{Covering a rectangle with six and seven circles},
+Discrete Applied Mathematics \textbf{99} (2000).
+(Cited for context only. Its results are not used.)
+\end{thebibliography}
+
+\end{document}
