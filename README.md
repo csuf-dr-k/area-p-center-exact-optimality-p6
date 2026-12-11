@@ -243,9 +243,7 @@ Byte-for-byte proof reconstruction: PASS.
 The standalone repository preserves the verified mathematical
 sources without modification.
 
-Independent compilation from a fresh clone of this standalone
-repository has not yet been tested. Independent mathematical
-research review also remains pending.
+The baseline repository passed the reported clean-room compilation from a downloaded GitHub archive. Independent mathematical research review remains separate.
 
 Original source snapshot:
 0161d55822d10ecc7f3d5608e99e9ffb0c92e65b
@@ -262,3 +260,18 @@ complete chronological archive of the research process.
 Obsolete proof versions, failed verification runs, development
 checkpoints, operational journals and historical handoff
 archives have been excluded.
+
+## Publication authors, citation and licensing
+
+Pawel Kalczynski and Zvi Drezner — College of Business and Economics,
+California State University-Fullerton, Fullerton, CA 92834, USA;
+Jack Brimberg — Dept. of Mathematics & Computer Science,
+Royal Military College of Canada, Kingston, ON, Canada.
+
+Please use [CITATION.cff](CITATION.cff) to cite this repository.
+Original software and formal proof sources are licensed under
+[Apache-2.0](LICENSE); original mathematical documentation under
+[CC BY 4.0](LICENSE-DOCS), subject to the scope and third-party exclusions
+in [NOTICE](NOTICE).
+
+The reported clean-room verification of the baseline commit passed; see [PROVENANCE.md](PROVENANCE.md). This is proof reverification, not a claim of complete historical certificate regeneration or independent referee review.
